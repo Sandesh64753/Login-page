@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login & Sign Up</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            overflow: hidden;
+        }
+
+        .container {
+            position: relative;
+            width: 350px;
+            height: 500px;
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .form-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.6s ease-in-out;
+        }
+
+        .sign-up-container {
+            transform: translateX(100%);
+        }
+
+        .form {
+            width: 80%;
+            text-align: center;
+        }
+
+        .form h2 {
+            margin-bottom: 20px;
+        }
+
+        .form input {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .form button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background: #4facfe;
+            color: #fff;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .form button:hover {
+            background: #00f2fe;
+        }
+
+        .overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: #4facfe;
+            transform: translateX(-100%);
+            transition: transform 0.6s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 15px;
+        }
+
+        .container.right-panel-active .sign-up-container {
+            transform: translateX(0);
+        }
+
+        .container.right-panel-active .login-container {
+            transform: translateX(-100%);
+        }
+
+        .container.right-panel-active .overlay {
+            transform: translateX(0);
+        }
+
+        .overlay span {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="container">
+        <div class="form-container login-container">
+            <form class="form">
+                <h2>Login</h2>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Log In</button>
+            </form>
+        </div>
+        <div class="form-container sign-up-container">
+            <form class="form">
+                <h2>Sign Up</h2>
+                <input type="text" placeholder="Name" required>
+                <input type="email" placeholder="Email" required>
+                <input type="password" placeholder="Password" required>
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+        <div class="overlay">
+            <span id="toggle">Switch to Sign Up</span>
+        </div>
+    </div>
+    <script>
+        const container = document.getElementById('container');
+        const toggle = document.getElementById('toggle');
+
+        toggle.addEventListener('click', () => {
+            const isActive = container.classList.toggle('right-panel-active');
+            toggle.textContent = isActive ? 'Switch to Log In' : 'Switch to Sign Up';
+        });
+    </script>
+</body>
+</html>
